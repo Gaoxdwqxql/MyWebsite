@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="robots" content="noindex">
+    <meta name="robots" content="noindex, follow">
     <title>404 · 页面走丢了 | Gaoxdwqxql</title>
     <link rel="icon" type="image/png" href="/logo.png">
     <style>
@@ -17,15 +17,12 @@
             --primary: #3b82f6;
             --primary-hover: #2563eb;
             --primary-bg: #eff6ff;
-
             --danger: #ef4444;
             --success: #10b981;
-
             --radius-lg: 20px;
             --radius-md: 12px;
             --radius-sm: 8px;
             --shadow-card: 0 10px 30px -10px rgba(0,0,0,0.05);
-            --shadow-hover: 0 15px 35px -10px rgba(0,0,0,0.1);
         }
 
         @media (prefers-color-scheme: dark) {
@@ -40,7 +37,6 @@
                 --primary-hover: #3b82f6;
                 --primary-bg: rgba(59,130,246,0.15);
                 --shadow-card: 0 10px 30px -10px rgba(0,0,0,0.3);
-                --shadow-hover: 0 15px 35px -10px rgba(0,0,0,0.5);
             }
         }
 
@@ -48,12 +44,12 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-            background-color: var(--bg);
+            background: var(--bg);
             color: var(--text);
             line-height: 1.6;
             min-height: 100vh;
             display: flex;
-            padding: 40px 20px;
+            padding: 36px 18px;
             transition: background-color 0.3s, color 0.3s;
             -webkit-font-smoothing: antialiased;
         }
@@ -63,40 +59,71 @@
             max-width: 720px;
             width: 100%;
             background: var(--card);
+            border: 1px solid var(--border);
             border-radius: var(--radius-lg);
             box-shadow: var(--shadow-card);
-            border: 1px solid var(--border);
             overflow: hidden;
-            animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation: slideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
         @keyframes slideUp {
-            from { opacity: 0; transform: translateY(24px); }
+            from { opacity: 0; transform: translateY(22px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* 顶部控制栏 */
+        /* 顶栏 */
         .topbar {
             display: flex;
-            justify-content: flex-end;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 20px 0;
+            flex-wrap: wrap;
+        }
+        .topbar-left,
+        .topbar-right {
+            display: flex;
             align-items: center;
             gap: 8px;
-            padding: 18px 20px 0;
             flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: var(--primary-bg);
+            color: var(--primary);
+            font-size: 0.74rem;
+            font-weight: 650;
+            white-space: nowrap;
+        }
+        .badge svg { width: 13px; height: 13px; fill: currentColor; display: block; }
+
+        .host-chip {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         .btn-control {
             background: var(--bg);
             border: 1px solid var(--border);
             color: var(--text);
-            padding: 7px 13px;
+            padding: 6px 11px;
             border-radius: 999px;
-            font-size: 0.82rem;
-            font-weight: 500;
+            font-size: 0.78rem;
+            font-weight: 550;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 5px;
             transition: all 0.2s;
             outline: none;
             white-space: nowrap;
@@ -105,97 +132,99 @@
         }
         .btn-control:hover { background: var(--border); transform: translateY(-1px); }
         .btn-control:active { transform: scale(0.96); }
-        .btn-control svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; display: block; }
+        .btn-control svg { width: 13px; height: 13px; fill: currentColor; flex-shrink: 0; display: block; }
 
         /* 主内容 */
         .main {
-            padding: 6px 28px 32px;
+            padding: 8px 28px 30px;
             text-align: center;
         }
 
-        /* 404 插画 */
+        /* 新 SVG：文档 + 放大镜问号 */
         .art {
-            width: 240px;
-            max-width: 68vw;
+            width: 188px;
+            max-width: 62vw;
             height: auto;
             display: block;
-            margin: 4px auto 0;
-            overflow: visible;
+            margin: 2px auto 2px;
         }
-        .a-ring {
-            fill: none;
+        .art .doc {
+            fill: var(--card);
             stroke: var(--border);
-            stroke-width: 2;
-            stroke-dasharray: 5 9;
+            stroke-width: 2.2;
         }
-        .a-ring2 {
-            fill: none;
+        .art .doc-line {
             stroke: var(--border);
-            stroke-width: 2;
-            stroke-dasharray: 2 8;
-            opacity: 0.9;
+            stroke-width: 4.5;
+            stroke-linecap: round;
         }
-        .a-dot { fill: var(--primary); opacity: 0.45; }
-        .a-link-wrap {
-            animation: floaty 4.2s ease-in-out infinite;
+        .art .lens {
+            fill: var(--primary-bg);
+            stroke: var(--primary);
+            stroke-width: 2.8;
         }
-        @keyframes floaty {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-4px); }
-        }
-        .a-link {
+        .art .lens-handle {
             fill: none;
             stroke: var(--primary);
             stroke-width: 6;
             stroke-linecap: round;
         }
+        .art .q-mark {
+            fill: none;
+            stroke: var(--primary);
+            stroke-width: 3.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .art .q-dot {
+            fill: var(--primary);
+        }
 
-        /* 404 大字 */
         .code {
-            font-size: clamp(76px, 15vw, 128px);
-            font-weight: 800;
+            font-size: clamp(76px, 15vw, 118px);
+            font-weight: 820;
             line-height: 1;
-            letter-spacing: -0.04em;
+            letter-spacing: -0.045em;
             background: linear-gradient(180deg, var(--primary), var(--primary-hover));
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
             -webkit-text-fill-color: transparent;
-            margin: 2px 0 6px;
             user-select: none;
+            margin: 0 0 4px;
         }
 
-        .title {
-            font-size: 1.55rem;
-            font-weight: 750;
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 780;
             letter-spacing: -0.3px;
             margin-bottom: 8px;
         }
 
         .desc {
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             color: var(--text-muted);
-            max-width: 460px;
+            max-width: 500px;
             margin: 0 auto;
         }
 
-        /* 请求地址框 */
+        /* 路径框 */
         .path-box {
             display: flex;
             align-items: center;
             gap: 12px;
+            text-align: left;
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
             background: var(--bg);
             border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            padding: 12px 14px;
-            margin: 22px auto 22px;
-            max-width: 520px;
-            text-align: left;
+            margin: 20px auto 18px;
+            max-width: 540px;
             min-width: 0;
         }
         .path-info {
-            min-width: 0;
             flex: 1;
+            min-width: 0;
             display: flex;
             flex-direction: column;
             gap: 2px;
@@ -204,12 +233,11 @@
             font-size: 0.72rem;
             color: var(--text-faint);
             font-weight: 500;
-            letter-spacing: 0.2px;
         }
-        #lostPath {
+        .path-value {
             font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 0.85rem;
-            font-weight: 600;
+            font-size: 0.82rem;
+            font-weight: 650;
             color: var(--text);
             word-break: break-all;
             line-height: 1.45;
@@ -219,9 +247,9 @@
             background: var(--card);
             border: 1px solid var(--border);
             color: var(--text-muted);
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding: 6px 12px;
+            font-size: 0.73rem;
+            font-weight: 650;
+            padding: 6px 11px;
             border-radius: 999px;
             cursor: pointer;
             transition: all 0.2s;
@@ -236,19 +264,19 @@
         .actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
             justify-content: center;
-            margin-bottom: 30px;
+            gap: 10px;
+            margin-bottom: 26px;
         }
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 7px;
-            padding: 10px 18px;
+            padding: 10px 16px;
             border-radius: 10px;
-            font-size: 0.88rem;
-            font-weight: 600;
+            font-size: 0.86rem;
+            font-weight: 650;
             text-decoration: none;
             color: var(--text);
             background: var(--bg);
@@ -256,8 +284,8 @@
             cursor: pointer;
             transition: all 0.2s;
             white-space: nowrap;
-            font-family: inherit;
             line-height: 1.2;
+            font-family: inherit;
         }
         .btn:hover { border-color: var(--primary); transform: translateY(-2px); }
         .btn:active { transform: scale(0.97); }
@@ -267,12 +295,12 @@
             color: #fff;
         }
         .btn.primary:hover { background: var(--primary-hover); }
-        .btn svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; display: block; }
+        .btn svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; display: block; }
 
         /* 常用入口 */
         .sub {
             font-size: 0.95rem;
-            font-weight: 600;
+            font-weight: 650;
             color: var(--text-muted);
             margin-bottom: 12px;
             text-align: left;
@@ -304,7 +332,7 @@
             text-decoration: none;
             color: var(--text);
             font-size: 0.85rem;
-            font-weight: 600;
+            font-weight: 650;
             transition: all 0.2s;
             min-width: 0;
         }
@@ -325,8 +353,16 @@
             flex-shrink: 0;
         }
         .q-icon svg { width: 16px; height: 16px; fill: currentColor; display: block; }
-        .q-text { min-width: 0; display: flex; flex-direction: column; }
-        .q-text span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .q-text {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        .q-text span:first-child {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
         .q-text span:last-child {
             font-size: 0.72rem;
             font-weight: 500;
@@ -338,17 +374,17 @@
 
         /* 页脚 */
         .footer {
-            padding: 16px 20px;
+            padding: 14px 18px;
             border-top: 1px solid var(--border);
             background: var(--bg);
             text-align: center;
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
         }
         .footer p {
             display: flex;
-            align-items: center;
             justify-content: center;
+            align-items: center;
             gap: 4px;
             flex-wrap: wrap;
         }
@@ -356,43 +392,50 @@
 
         /* Toast */
         .toast {
-            position: fixed; bottom: 30px; left: 50%; transform: translate(-50%, 20px);
-            background: var(--text); color: var(--bg);
-            padding: 12px 24px; border-radius: var(--radius-sm);
-            font-size: 0.9rem; font-weight: 500;
+            position: fixed;
+            bottom: 26px;
+            left: 50%;
+            transform: translate(-50%, 18px);
+            background: var(--text);
+            color: var(--bg);
+            padding: 11px 20px;
+            border-radius: var(--radius-sm);
+            font-size: 0.86rem;
+            font-weight: 600;
             box-shadow: 0 10px 30px -5px rgba(0,0,0,0.3);
-            opacity: 0; pointer-events: none;
+            opacity: 0;
+            pointer-events: none;
             transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-            z-index: 999;
+            z-index: 99;
             max-width: 90vw;
             word-break: break-all;
         }
         .toast.show { opacity: 1; transform: translate(-50%, 0); }
-        .toast.error { background: var(--danger); color: #fff; }
         .toast.success { background: var(--success); color: #fff; }
+        .toast.error { background: var(--danger); color: #fff; }
 
         /* 响应式 */
-        @media (max-width: 768px) {
+        @media (max-width: 700px) {
             body { padding: 16px 10px; }
             .container { border-radius: var(--radius-md); }
             .topbar { padding: 14px 14px 0; }
-            .main { padding: 4px 16px 26px; }
-            .title { font-size: 1.35rem; }
-            .desc { font-size: 0.88rem; }
-            .path-box { padding: 10px 12px; margin: 18px auto; }
-            #lostPath { font-size: 0.8rem; }
-            .quick-links { grid-template-columns: 1fr; }
-            .actions { gap: 8px; }
-            .btn { padding: 9px 14px; font-size: 0.84rem; }
+            .main { padding: 6px 16px 24px; }
+            h1 { font-size: 1.32rem; }
+            .desc { font-size: 0.86rem; }
+            .path-box { padding: 10px 12px; margin: 16px auto 14px; }
+            .path-value { font-size: 0.77rem; }
+            .actions { gap: 8px; margin-bottom: 20px; }
+            .btn { padding: 9px 13px; font-size: 0.82rem; }
         }
 
-        @media (max-width: 420px) {
-            .btn-control { padding: 6px 10px; font-size: 0.76rem; }
-            .btn-control svg { width: 13px; height: 13px; }
-            .code { font-size: clamp(68px, 24vw, 96px); }
+        @media (max-width: 480px) {
+            .topbar { flex-direction: column; align-items: flex-start; }
+            .topbar-right { width: 100%; }
             .actions { flex-direction: column; }
             .btn { width: 100%; }
+            .quick-links { grid-template-columns: 1fr; }
             .copy-btn { padding: 6px 9px; font-size: 0.7rem; }
+            .code { font-size: clamp(66px, 24vw, 96px); }
         }
     </style>
 </head>
@@ -400,75 +443,69 @@
 
     <div class="container">
         <div class="topbar">
-            <button class="btn-control" id="themeToggle" title="切换主题">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-3.03 0-5.5-2.47-5.5-5.5 0-1.82.89-3.42 2.26-4.4C12.92 3.04 12.46 3 12 3zm0 16c-3.86 0-7-3.14-7-7 0-.13.01-.25.01-.38 1.19 1.49 3.01 2.38 5.03 2.38 3.58 0 6.5-2.92 6.5-6.5 0-.13-.01-.25-.01-.38 1.19 1.49 3.01 2.38 5.03 2.38.13 0 .25-.01.38-.01-.13 3.86-3.14 7-7 7z" fill="currentColor"/></svg>
-                <span id="themeText">切换主题</span>
-            </button>
-            <button class="btn-control" id="langToggle" title="切换语言">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
-                <span id="langText">English</span>
-            </button>
+            <div class="topbar-left">
+                <div class="badge">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" fill="currentColor"/></svg>
+                    <span data-zh="主站 404" data-en="Main site 404">主站 404</span>
+                </div>
+                <div class="host-chip" id="currentHost">当前域名</div>
+            </div>
+            <div class="topbar-right">
+                <button class="btn-control" id="themeToggle" title="切换主题">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-3.03 0-5.5-2.47-5.5-5.5 0-1.82.89-3.42 2.26-4.4C12.92 3.04 12.46 3 12 3zm0 16c-3.86 0-7-3.14-7-7 0-.13.01-.25.01-.38 1.19 1.49 3.01 2.38 5.03 2.38 3.58 0 6.5-2.92 6.5-6.5 0-.13-.01-.25-.01-.38 1.19 1.49 3.01 2.38 5.03 2.38.13 0 .25-.01.38-.01-.13 3.86-3.14 7-7 7z" fill="currentColor"/></svg>
+                    <span id="themeText">切换主题</span>
+                </button>
+                <button class="btn-control" id="langToggle" title="切换语言">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z" fill="currentColor"/></svg>
+                    <span id="langText">English</span>
+                </button>
+            </div>
         </div>
 
         <main class="main">
-            <svg class="art" viewBox="0 0 260 150" aria-hidden="true">
-                <ellipse class="a-ring" cx="130" cy="75" rx="112" ry="60"/>
-                <ellipse class="a-ring2" cx="130" cy="75" rx="76" ry="40"/>
-                <circle class="a-dot" cx="30" cy="58" r="4"/>
-                <circle class="a-dot" cx="222" cy="90" r="5"/>
-                <circle class="a-dot" cx="196" cy="38" r="3"/>
-                <g class="a-link-wrap">
-                    <path class="a-link" d="M106 62a13 13 0 0 0 0 26h13"/>
-                    <path class="a-link" d="M154 62a13 13 0 0 1 0 26h-13"/>
-                </g>
+            <svg class="art" viewBox="0 0 220 140" aria-hidden="true">
+                <rect class="doc" x="44" y="12" width="98" height="114" rx="14"/>
+                <path class="doc-line" d="M66 40h54"/>
+                <path class="doc-line" d="M66 58h40"/>
+                <path class="doc-line" d="M66 76h28"/>
+                <circle class="lens" cx="150" cy="86" r="30"/>
+                <path class="lens-handle" d="M172 108l24 24"/>
+                <path class="q-mark" d="M141 80a9 9 0 1 1 18 0c0 6-9 7.5-9 14"/>
+                <circle class="q-dot" cx="150" cy="104" r="3"/>
             </svg>
 
             <div class="code" aria-hidden="true">404</div>
-            <h1 class="title" data-zh="页面走丢了" data-en="Page not found">页面走丢了</h1>
-            <p class="desc" data-zh="你访问的地址可能已被移除、更名，或从未存在过。检查一下链接，或者回到主页重新出发。" data-en="The address you requested may have been moved, renamed, or never existed. Check the link, or head back to the homepage.">你访问的地址可能已被移除、更名，或从未存在过。检查一下链接，或者回到主页重新出发。</p>
+            <h1 data-zh="页面走丢了" data-en="Page not found">页面走丢了</h1>
+            <p class="desc" data-zh="你访问的地址可能已被移除、更名，或从未存在过。检查一下链接，或者回到首页重新出发。" data-en="The address you requested may have been moved, renamed, or never existed. Check the link, or head back to the homepage.">你访问的地址可能已被移除、更名，或从未存在过。检查一下链接，或者回到首页重新出发。</p>
 
             <div class="path-box">
                 <div class="path-info">
-                    <span class="path-label" data-zh="请求地址" data-en="Requested URL">请求地址</span>
-                    <code id="lostPath">/</code>
+                    <span class="path-label" data-zh="当前请求路径（不含参数）" data-en="Requested path (no query)">当前请求路径（不含参数）</span>
+                    <code class="path-value" id="lostPath">/</code>
                 </div>
-                <button class="copy-btn" type="button" id="copyUrl" data-zh="复制" data-en="Copy">复制</button>
+                <button class="copy-btn" type="button" id="copyPath" data-zh="复制" data-en="Copy">复制</button>
             </div>
 
             <div class="actions">
-                <a class="btn primary" href="https://gaoxdwqxql.dpdns.org/" target="_self">
+                <a class="btn primary" href="https://gaoxdwqxql.dpdns.org/">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" fill="currentColor"/></svg>
-                    <span data-zh="返回主站" data-en="Back to Home">返回主站</span>
+                    <span data-zh="返回主站首页" data-en="Back to Home">返回主站首页</span>
                 </a>
                 <button class="btn" type="button" id="backBtn">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="currentColor"/></svg>
                     <span data-zh="返回上一页" data-en="Go Back">返回上一页</span>
                 </button>
-                <a class="btn" href="https://github.com/Gaoxdwqxql/" target="_blank" rel="noopener">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.418 22 12c0-5.523-4.477-10-10-10z" fill="currentColor"/></svg>
-                    GitHub
-                </a>
             </div>
 
             <h2 class="sub" data-zh="常用入口" data-en="Quick Links">常用入口</h2>
             <div class="quick-links">
-                <a class="quick-link" href="https://gaoxdwqxql.dpdns.org/" target="_self">
+                <a class="quick-link" href="https://gaoxdwqxql.dpdns.org/">
                     <div class="q-icon">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" fill="currentColor"/></svg>
                     </div>
                     <div class="q-text">
                         <span data-zh="个人主页" data-en="Homepage">个人主页</span>
                         <span>gaoxdwqxql.dpdns.org</span>
-                    </div>
-                </a>
-
-                <a class="quick-link" href="https://gaoxdwqxql.github.io/" target="_blank" rel="noopener">
-                    <div class="q-icon">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z" fill="currentColor"/></svg>
-                    </div>
-                    <div class="q-text">
-                        <span data-zh="GitHub Pages 镜像" data-en="GitHub Pages Mirror">GitHub Pages 镜像</span>
-                        <span>gaoxdwqxql.github.io</span>
                     </div>
                 </a>
 
@@ -491,12 +528,22 @@
                         <span>github.com/Gaoxdwqxql</span>
                     </div>
                 </a>
+
+                <a class="quick-link" href="https://b23.tv/gYgX6im" target="_blank" rel="noopener">
+                    <div class="q-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373z" fill="currentColor"/></svg>
+                    </div>
+                    <div class="q-text">
+                        <span>Bilibili</span>
+                        <span>b23.tv/gYgX6im</span>
+                    </div>
+                </a>
             </div>
         </main>
 
         <div class="footer">
             <p>
-                <span data-zh="Gaoxdwqxql · 用心设计" data-en="Gaoxdwqxql · Designed with">Gaoxdwqxql · 用心设计</span>
+                <span data-zh="Gaoxdwqxql · 404" data-en="Gaoxdwqxql · 404">Gaoxdwqxql · 404</span>
                 <svg class="heart" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#ef4444"/>
                 </svg>
@@ -504,9 +551,12 @@
         </div>
     </div>
 
-    <div id="toast" class="toast"></div>
+    <div class="toast" id="toast"></div>
 
     <script>
+        // ==================== 配置 ====================
+        const HOME_URL = 'https://gaoxdwqxql.dpdns.org/';
+
         const $ = s => document.querySelector(s);
 
         function showToast(msg, type = 'info') {
@@ -514,22 +564,12 @@
             el.textContent = msg;
             el.className = `toast show ${type}`;
             clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+            window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
         }
 
-        // ==================== 语言 ====================
+        // ==================== 语言与主题 ====================
         let isEnglish = localStorage.getItem('lang') === 'en';
 
-        function updateLanguage() {
-            document.querySelectorAll('[data-zh][data-en]').forEach(el => {
-                el.textContent = isEnglish ? el.dataset.en : el.dataset.zh;
-            });
-            $('#langText').textContent = isEnglish ? '中文' : 'English';
-            document.documentElement.lang = isEnglish ? 'en' : 'zh-CN';
-            applyTheme(themes[currentThemeIndex]);
-        }
-
-        // ==================== 主题 ====================
         const themes = ['auto', 'light', 'dark'];
         let currentThemeIndex = 0;
 
@@ -543,7 +583,7 @@
             const root = document.documentElement;
             if (theme === 'auto') {
                 ['--bg','--card','--border','--text','--text-muted','--text-faint',
-                 '--primary','--primary-hover','--primary-bg','--shadow-card','--shadow-hover']
+                 '--primary','--primary-hover','--primary-bg','--shadow-card']
                     .forEach(p => root.style.removeProperty(p));
             } else if (theme === 'light') {
                 root.style.setProperty('--bg', '#f6f8fc');
@@ -556,7 +596,6 @@
                 root.style.setProperty('--primary-hover', '#2563eb');
                 root.style.setProperty('--primary-bg', '#eff6ff');
                 root.style.setProperty('--shadow-card', '0 10px 30px -10px rgba(0,0,0,0.05)');
-                root.style.setProperty('--shadow-hover', '0 15px 35px -10px rgba(0,0,0,0.1)');
             } else if (theme === 'dark') {
                 root.style.setProperty('--bg', '#0f172a');
                 root.style.setProperty('--card', '#1e293b');
@@ -568,31 +607,27 @@
                 root.style.setProperty('--primary-hover', '#3b82f6');
                 root.style.setProperty('--primary-bg', 'rgba(59,130,246,0.15)');
                 root.style.setProperty('--shadow-card', '0 10px 30px -10px rgba(0,0,0,0.3)');
-                root.style.setProperty('--shadow-hover', '0 15px 35px -10px rgba(0,0,0,0.5)');
             }
             $('#themeText').textContent = THEME_TEXT[theme][isEnglish ? 'en' : 'zh'];
             localStorage.setItem('theme', theme);
         }
 
-        // ==================== 事件 ====================
-        $('#themeToggle').addEventListener('click', () => {
-            currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+        function updateLanguage() {
+            document.querySelectorAll('[data-zh][data-en]').forEach(el => {
+                el.textContent = isEnglish ? el.dataset.en : el.dataset.zh;
+            });
+            $('#langText').textContent = isEnglish ? '中文' : 'English';
+            document.documentElement.lang = isEnglish ? 'en' : 'zh-CN';
             applyTheme(themes[currentThemeIndex]);
-        });
+        }
 
-        $('#langToggle').addEventListener('click', () => {
-            isEnglish = !isEnglish;
-            localStorage.setItem('lang', isEnglish ? 'en' : 'zh');
-            updateLanguage();
-        });
+        // ==================== 路径显示 ====================
+        const currentPath = location.pathname || '/';
+        $('#lostPath').textContent = currentPath;
+        $('#currentHost').textContent = location.hostname || '本地预览';
 
-        // ==================== 显示丢失地址 ====================
-        const lostPath = $('#lostPath');
-        lostPath.textContent = (location.pathname + location.search) || '/';
-
-        // ==================== 复制当前 URL ====================
-        $('#copyUrl').addEventListener('click', async () => {
-            const text = location.href;
+        // ==================== 复制路径 ====================
+        async function copyText(text, successMsg, failMsg) {
             let ok = false;
             try {
                 if (navigator.clipboard && window.isSecureContext) {
@@ -615,23 +650,40 @@
                 } catch (e) { ok = false; }
             }
 
-            if (ok) showToast(isEnglish ? 'URL copied' : '已复制当前地址', 'success');
-            else showToast(isEnglish ? 'Copy failed' : '复制失败', 'error');
+            if (ok) showToast(successMsg, 'success');
+            else showToast(failMsg, 'error');
+        }
+
+        $('#copyPath').addEventListener('click', () => {
+            copyText(
+                currentPath,
+                isEnglish ? 'Path copied' : '已复制当前路径',
+                isEnglish ? 'Copy failed' : '复制失败'
+            );
         });
 
-        // ==================== 返回上一页 ====================
+        // ==================== 事件 ====================
+        $('#themeToggle').addEventListener('click', () => {
+            currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+            applyTheme(themes[currentThemeIndex]);
+        });
+
+        $('#langToggle').addEventListener('click', () => {
+            isEnglish = !isEnglish;
+            localStorage.setItem('lang', isEnglish ? 'en' : 'zh');
+            updateLanguage();
+        });
+
         $('#backBtn').addEventListener('click', () => {
-            if (history.length > 1) {
-                history.back();
-            } else {
-                location.href = 'https://gaoxdwqxql.dpdns.org/';
-            }
+            if (history.length > 1) history.back();
+            else location.href = HOME_URL;
         });
 
         // ==================== 初始化 ====================
         const savedTheme = localStorage.getItem('theme') || 'auto';
         currentThemeIndex = themes.indexOf(savedTheme);
         if (currentThemeIndex === -1) currentThemeIndex = 0;
+
         updateLanguage();
         applyTheme(themes[currentThemeIndex]);
     </script>
